@@ -1,0 +1,1289 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bio 3° EM — Genética ✨</title>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #120d18;
+            --s1: #1c1228;
+            --s2: #231630;
+            --s3: #2a1a3a;
+            --b: #3d2856;
+            --b2: #4a3265;
+            --c1: #f472b6;
+            --c2: #c084fc;
+            --c3: #86efac;
+            --c4: #fcd34d;
+            --c5: #fb923c;
+            --c6: #e879f9;
+            --t: #f5e6ff;
+            --td: #c4a8e0;
+            --tm: #7c5c9e;
+            --rose: #fda4af;
+            --lilac: #d8b4fe;
+            --mint: #a7f3d0;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0
+        }
+
+        html {
+            scroll-behavior: smooth
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--t);
+            font-family: 'DM Sans',sans-serif;
+            font-size: 14px;
+            line-height: 1.65;
+            overflow-x: hidden
+        }
+
+            body::before {
+                content: '';
+                position: fixed;
+                top: -120px;
+                right: -80px;
+                width: 380px;
+                height: 380px;
+                border-radius: 50%;
+                background: radial-gradient(circle,rgba(192,132,252,.14) 0%,transparent 70%);
+                pointer-events: none;
+                z-index: 0
+            }
+
+            body::after {
+                content: '';
+                position: fixed;
+                bottom: -100px;
+                left: -60px;
+                width: 300px;
+                height: 300px;
+                border-radius: 50%;
+                background: radial-gradient(circle,rgba(244,114,182,.10) 0%,transparent 70%);
+                pointer-events: none;
+                z-index: 0
+            }
+
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 200;
+            background: rgba(18,13,24,.95);
+            backdrop-filter: blur(18px);
+            border-bottom: 1px solid var(--b)
+        }
+
+        .nav-scroll {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 0 14px;
+            height: 50px;
+            overflow-x: auto;
+            scrollbar-width: none;
+            max-width: 860px;
+            margin: 0 auto
+        }
+
+            .nav-scroll::-webkit-scrollbar {
+                display: none
+            }
+
+        .nb {
+            white-space: nowrap;
+            padding: 5px 13px;
+            border-radius: 20px;
+            border: 1px solid var(--b);
+            background: none;
+            color: var(--td);
+            font: 500 11px/1 'DM Sans',sans-serif;
+            cursor: pointer;
+            transition: .2s;
+            flex-shrink: 0
+        }
+
+            .nb:hover, .nb.on {
+                background: linear-gradient(135deg,var(--c2),var(--c6));
+                border-color: transparent;
+                color: #fff;
+                font-weight: 600
+            }
+
+        .nlogo {
+            font: 700 14px/1 'DM Serif Display',serif;
+            color: var(--c2);
+            flex-shrink: 0;
+            margin-right: 4px
+        }
+
+        main {
+            max-width: 860px;
+            margin: 0 auto;
+            padding: 62px 14px 60px;
+            position: relative;
+            z-index: 1
+        }
+
+        .hero {
+            padding: 44px 0 34px;
+            text-align: center
+        }
+
+            .hero h1 {
+                font: 700 clamp(26px,6vw,48px)/1.1 'DM Serif Display',serif;
+                margin-bottom: 10px;
+                letter-spacing: -.02em
+            }
+
+                .hero h1 em {
+                    background: linear-gradient(135deg,var(--c2),var(--c6));
+                    -webkit-background-clip: text;
+                    -webkit-text-fill-color: transparent;
+                    background-clip: text;
+                    font-style: italic
+                }
+
+            .hero p {
+                color: var(--td);
+                font-size: 13px;
+                margin-bottom: 18px
+            }
+
+        .chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            justify-content: center
+        }
+
+        .chip {
+            padding: 4px 13px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 600
+        }
+
+        .chip1 {
+            background: rgba(192,132,252,.12);
+            color: var(--c2);
+            border: 1px solid rgba(192,132,252,.3)
+        }
+
+        .chip2 {
+            background: rgba(244,114,182,.12);
+            color: var(--c1);
+            border: 1px solid rgba(244,114,182,.3)
+        }
+
+        .chip3 {
+            background: rgba(134,239,172,.1);
+            color: var(--c3);
+            border: 1px solid rgba(134,239,172,.25)
+        }
+
+        .sec {
+            margin-bottom: 44px;
+            scroll-margin-top: 58px
+        }
+
+        .sh {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 18px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--b)
+        }
+
+        .si {
+            width: 34px;
+            height: 34px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 17px;
+            flex-shrink: 0
+        }
+
+        .si-g {
+            background: rgba(192,132,252,.15)
+        }
+
+        .st {
+            font: 700 19px/1.2 'DM Serif Display',serif;
+            letter-spacing: -.01em
+        }
+
+            .st span {
+                font: 400 12px/1 'DM Sans',sans-serif;
+                color: var(--tm);
+                margin-left: 8px
+            }
+
+        .card {
+            background: var(--s1);
+            border: 1px solid var(--b);
+            border-radius: 16px;
+            padding: 16px;
+            margin-bottom: 12px
+        }
+
+        .ct {
+            font: 600 13.5px/1.3 'DM Sans',sans-serif;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            color: var(--t)
+        }
+
+            .ct::before {
+                content: '';
+                display: block;
+                width: 3px;
+                height: 16px;
+                border-radius: 2px;
+                flex-shrink: 0;
+                background: var(--c2)
+            }
+
+            .ct.r::before {
+                background: var(--c5)
+            }
+
+            .ct.gr::before {
+                background: var(--c3)
+            }
+
+        p {
+            color: var(--td);
+            margin-bottom: 8px;
+            font-size: 13.5px
+        }
+
+            p:last-child {
+                margin-bottom: 0
+            }
+
+        strong {
+            color: var(--t)
+        }
+
+        .t {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 12.5px;
+            margin: 8px 0
+        }
+
+            .t th {
+                background: var(--s2);
+                color: var(--c2);
+                padding: 8px 10px;
+                text-align: left;
+                border: 1px solid var(--b);
+                font-weight: 600
+            }
+
+                .t th.r {
+                    color: var(--c5)
+                }
+
+            .t td {
+                padding: 8px 10px;
+                border: 1px solid var(--b);
+                color: var(--td);
+                vertical-align: top
+            }
+
+            .t tr:nth-child(even) td {
+                background: rgba(255,255,255,.018)
+            }
+
+            .t td b {
+                color: var(--t)
+            }
+
+        .h {
+            border-radius: 12px;
+            padding: 12px 14px;
+            margin: 8px 0;
+            font-size: 13px;
+            line-height: 1.6
+        }
+
+        .hc {
+            background: rgba(244,114,182,.07);
+            border: 1px solid rgba(244,114,182,.25);
+            color: var(--rose)
+        }
+
+        .hg {
+            background: rgba(134,239,172,.07);
+            border: 1px solid rgba(134,239,172,.2);
+            color: var(--mint)
+        }
+
+        .hr {
+            background: rgba(251,146,60,.07);
+            border: 1px solid rgba(251,146,60,.22);
+            color: var(--c5)
+        }
+
+        .hy {
+            background: rgba(252,211,77,.07);
+            border: 1px solid rgba(252,211,77,.22);
+            color: var(--c4)
+        }
+
+        .hp {
+            background: rgba(192,132,252,.08);
+            border: 1px solid rgba(192,132,252,.25);
+            color: var(--lilac)
+        }
+
+        .h b {
+            display: block;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: .07em;
+            text-transform: uppercase;
+            margin-bottom: 5px;
+            opacity: .75
+        }
+
+        .f {
+            background: var(--s2);
+            border: 1px solid var(--b);
+            border-left: 3px solid var(--c2);
+            border-radius: 8px;
+            padding: 9px 13px;
+            font: 500 12.5px/1.5 'Courier New',monospace;
+            color: var(--c3);
+            margin: 7px 0
+        }
+
+        ul.l, ol.l {
+            padding-left: 18px;
+            color: var(--td);
+            font-size: 13.5px
+        }
+
+            ul.l li, ol.l li {
+                margin-bottom: 5px
+            }
+
+        .g2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px
+        }
+
+        @media(max-width:480px) {
+            .g2 {
+                grid-template-columns: 1fr
+            }
+        }
+
+        .sub {
+            font: 600 13px/1.3 'DM Sans',sans-serif;
+            color: var(--c2);
+            margin: 12px 0 5px
+        }
+
+        .mn {
+            background: linear-gradient(135deg,rgba(192,132,252,.08),rgba(244,114,182,.08));
+            border: 1px dashed var(--c2);
+            border-radius: 12px;
+            padding: 12px 14px;
+            margin: 8px 0
+        }
+
+        .mn-t {
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: .07em;
+            color: var(--c2);
+            text-transform: uppercase;
+            margin-bottom: 4px
+        }
+
+        .mn-main {
+            font: 700 14px/1.4 'DM Serif Display',serif;
+            color: var(--t)
+        }
+
+        .mn-sub {
+            font-size: 11.5px;
+            color: var(--tm);
+            margin-top: 3px
+        }
+
+        .punnett-wrap {
+            overflow-x: auto;
+            margin: 10px 0
+        }
+
+        .punnett {
+            display: inline-grid;
+            grid-template-columns: 36px 1fr 1fr;
+            font-size: 13px;
+            font-weight: 600;
+            border: 1px solid var(--b);
+            border-radius: 10px;
+            overflow: hidden;
+            min-width: 220px
+        }
+
+        .pn-cell {
+            padding: 9px 14px;
+            text-align: center;
+            border: 1px solid var(--b)
+        }
+
+        .pn-h {
+            background: var(--s2);
+            color: var(--c2)
+        }
+
+        .pn-b {
+            background: var(--s1);
+            color: var(--td)
+        }
+
+        .punnett4 {
+            display: inline-grid;
+            grid-template-columns: 36px 1fr 1fr 1fr 1fr;
+            font-size: 12px;
+            font-weight: 600;
+            border: 1px solid var(--b);
+            border-radius: 10px;
+            overflow: hidden;
+            min-width: 340px
+        }
+
+        .qblock {
+            background: var(--s1);
+            border: 1px solid var(--b);
+            border-radius: 14px;
+            padding: 16px;
+            margin-bottom: 12px
+        }
+
+        .qtag {
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: .07em;
+            text-transform: uppercase;
+            padding: 3px 9px;
+            border-radius: 12px;
+            display: inline-block;
+            margin-bottom: 9px
+        }
+
+        .qtag-g {
+            background: rgba(192,132,252,.12);
+            color: var(--c2)
+        }
+
+        .qe {
+            font-size: 13.5px;
+            color: var(--t);
+            margin-bottom: 11px;
+            line-height: 1.6;
+            font-family: 'DM Serif Display',serif
+        }
+
+        .qopts {
+            list-style: none;
+            margin-bottom: 10px
+        }
+
+            .qopts li {
+                padding: 8px 12px;
+                border-radius: 9px;
+                border: 1px solid var(--b);
+                margin-bottom: 5px;
+                font-size: 12.5px;
+                color: var(--td);
+                cursor: pointer;
+                transition: .15s
+            }
+
+                .qopts li:hover {
+                    border-color: var(--c2);
+                    color: var(--t)
+                }
+
+                .qopts li.ok {
+                    background: rgba(134,239,172,.08);
+                    border-color: var(--c3);
+                    color: var(--c3)
+                }
+
+                .qopts li.no {
+                    background: rgba(251,146,60,.07);
+                    border-color: var(--c5);
+                    color: var(--c5)
+                }
+
+        .qbtn {
+            padding: 8px 18px;
+            border-radius: 10px;
+            border: none;
+            background: linear-gradient(135deg,var(--c2),var(--c6));
+            color: #fff;
+            font: 600 12px/1 'DM Sans',sans-serif;
+            cursor: pointer
+        }
+
+            .qbtn:disabled {
+                opacity: .3;
+                cursor: default
+            }
+
+        .qexp {
+            margin-top: 10px;
+            padding: 11px 13px;
+            border-radius: 9px;
+            background: rgba(134,239,172,.07);
+            border: 1px solid rgba(134,239,172,.2);
+            color: var(--mint);
+            font-size: 12.5px;
+            display: none;
+            line-height: 1.6
+        }
+
+            .qexp.on {
+                display: block
+            }
+
+        #qz {
+            background: var(--s1);
+            border: 1px solid var(--b);
+            border-radius: 18px;
+            padding: 22px;
+            margin-top: 12px
+        }
+
+        .qpbar {
+            height: 4px;
+            background: var(--b);
+            border-radius: 3px;
+            margin-bottom: 20px;
+            overflow: hidden
+        }
+
+        .qpfill {
+            height: 100%;
+            background: linear-gradient(90deg,var(--c2),var(--c6),var(--c1));
+            border-radius: 3px;
+            transition: width .4s
+        }
+
+        .qnum {
+            font-size: 10px;
+            color: var(--tm);
+            margin-bottom: 7px;
+            letter-spacing: .05em;
+            text-transform: uppercase
+        }
+
+        .qq {
+            font-size: 14px;
+            color: var(--t);
+            margin-bottom: 16px;
+            line-height: 1.6;
+            font-family: 'DM Serif Display',serif
+        }
+
+        .qopt {
+            width: 100%;
+            padding: 10px 14px;
+            border-radius: 10px;
+            border: 1px solid var(--b);
+            background: none;
+            color: var(--td);
+            font: 400 13px/1.4 'DM Sans',sans-serif;
+            cursor: pointer;
+            text-align: left;
+            margin-bottom: 7px;
+            transition: .18s
+        }
+
+            .qopt:hover:not(:disabled) {
+                border-color: var(--c2);
+                color: var(--t)
+            }
+
+            .qopt.ok {
+                background: rgba(134,239,172,.08);
+                border-color: var(--c3);
+                color: var(--c3)
+            }
+
+            .qopt.no {
+                background: rgba(251,146,60,.07);
+                border-color: var(--c5);
+                color: var(--c5)
+            }
+
+        .qfb {
+            padding: 11px 13px;
+            border-radius: 9px;
+            margin: 8px 0;
+            font-size: 12.5px;
+            display: none;
+            line-height: 1.6
+        }
+
+            .qfb.on {
+                display: block
+            }
+
+            .qfb.ok {
+                background: rgba(134,239,172,.07);
+                border: 1px solid rgba(134,239,172,.2);
+                color: var(--mint)
+            }
+
+            .qfb.no {
+                background: rgba(251,146,60,.07);
+                border: 1px solid rgba(251,146,60,.22);
+                color: var(--c5)
+            }
+
+        .qnxt {
+            margin-top: 10px;
+            padding: 10px 22px;
+            border-radius: 10px;
+            border: none;
+            background: linear-gradient(135deg,var(--c2),var(--c6));
+            color: #fff;
+            font: 600 13px/1 'DM Sans',sans-serif;
+            cursor: pointer;
+            display: none
+        }
+
+            .qnxt.on {
+                display: inline-block
+            }
+
+        .qres {
+            text-align: center;
+            padding: 22px
+        }
+
+            .qres .sc {
+                font: 700 54px/1 'DM Serif Display',serif
+            }
+
+            .qres p {
+                color: var(--td);
+                margin-top: 8px;
+                font-size: 14px
+            }
+
+        .qrestart {
+            margin-top: 16px;
+            padding: 12px 28px;
+            border-radius: 12px;
+            border: none;
+            background: linear-gradient(135deg,var(--c2),var(--c6));
+            color: #fff;
+            font: 600 13px/1 'DM Sans',sans-serif;
+            cursor: pointer
+        }
+
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+            margin: 8px 0
+        }
+
+        .tag {
+            padding: 2px 10px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 600
+        }
+
+        .tc {
+            background: rgba(244,114,182,.1);
+            color: var(--c1)
+        }
+
+        .tg {
+            background: rgba(192,132,252,.1);
+            color: var(--c2)
+        }
+
+        .tv {
+            background: rgba(134,239,172,.09);
+            color: var(--c3)
+        }
+
+        .ty {
+            background: rgba(252,211,77,.09);
+            color: var(--c4)
+        }
+
+        .tr {
+            background: rgba(251,146,60,.09);
+            color: var(--c5)
+        }
+
+        footer {
+            text-align: center;
+            padding: 22px;
+            color: var(--tm);
+            font-size: 11.5px;
+            border-top: 1px solid var(--b);
+            position: relative;
+            z-index: 1
+        }
+
+        .up {
+            position: fixed;
+            bottom: 18px;
+            right: 14px;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg,var(--c2),var(--c6));
+            color: #fff;
+            border: none;
+            font-size: 18px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 99;
+            box-shadow: 0 4px 20px rgba(192,132,252,.4)
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="nav-scroll">
+            <span class="nlogo">🧬</span>
+            <button class="nb on" onclick="go('gen')">Conceitos</button>
+            <button class="nb" onclick="go('dominancia')">Dominância</button>
+            <button class="nb" onclick="go('letais')">Letais</button>
+            <button class="nb" onclick="go('abo')">Sistema ABO</button>
+            <button class="nb" onclick="go('rh')">Fator Rh</button>
+            <button class="nb" onclick="go('sexo')">Herança Sexual</button>
+            <button class="nb" onclick="go('mendel')">Leis de Mendel</button>
+            <button class="nb" onclick="go('qs')">Questões</button>
+            <button class="nb" onclick="go('quiz')">Quiz</button>
+        </div>
+    </nav>
+
+    <main>
+        <div class="hero">
+            <h1>Genética 3° EM<br><em>Guia de Prova Completo</em></h1>
+            <p>Hereditariedade · Leis de Mendel · Sistemas ABO e Rh · Herança Ligada ao Sexo</p>
+            <div class="chips">
+                <span class="chip chip1">🧬 Mendel</span>
+                <span class="chip chip2">🩸 ABO / Rh</span>
+                <span class="chip chip3">🔗 Ligação ao Sexo</span>
+            </div>
+        </div>
+
+        <div class="sec" id="gen">
+            <div class="sh"><div class="si si-g">🧬</div><div class="st">Conceitos Fundamentais <span>Base de toda a genética</span></div></div>
+
+            <div class="card">
+                <div class="ct">Terminologia essencial</div>
+                <table class="t">
+                    <tr><th>Termo</th><th>Definição</th></tr>
+                    <tr><td><b>Gene</b></td><td>Segmento de DNA que codifica uma proteína ou determina uma característica hereditária</td></tr>
+                    <tr><td><b>Alelo</b></td><td>Formas alternativas de um mesmo gene que ocupam o mesmo locus (ex: A e a). Cada indivíduo diplóide possui 2 alelos por gene.</td></tr>
+                    <tr><td><b>Locus</b></td><td>Posição física e fixa do gene no cromossomo. Genes alelos ocupam o mesmo locus em cromossomos homólogos.</td></tr>
+                    <tr><td><b>Genótipo</b></td><td>Constituição alélica do indivíduo (ex: AA, Aa, aa). Não visível diretamente.</td></tr>
+                    <tr><td><b>Fenótipo</b></td><td>Característica observável resultante do genótipo + influências ambientais</td></tr>
+                    <tr><td><b>Homozigoto dominante</b></td><td>AA — dois alelos dominantes iguais</td></tr>
+                    <tr><td><b>Heterozigoto (híbrido)</b></td><td>Aa — alelos diferentes; o alelo dominante se manifesta</td></tr>
+                    <tr><td><b>Homozigoto recessivo</b></td><td>aa — único genótipo que expressa o alelo recessivo</td></tr>
+                    <tr><td><b>Dominante</b></td><td>Alelo que se expressa em dose simples (AA ou Aa) — representado por letra maiúscula</td></tr>
+                    <tr><td><b>Recessivo</b></td><td>Alelo que só se expressa em homozigose (aa) — representado por letra minúscula</td></tr>
+                    <tr><td><b>Gameta</b></td><td>Célula reprodutora haplóide (n) formada pela meiose. Cada gameta carrega apenas 1 alelo de cada gene.</td></tr>
+                </table>
+            </div>
+
+            <div class="card">
+                <div class="ct">Meiose e Hereditariedade</div>
+                <p>A <strong>meiose</strong> é a base celular das Leis de Mendel. Durante a <strong>meiose I</strong>, os cromossomos homólogos se separam (base da 1ª Lei). Durante a <strong>meiose II</strong>, as cromátides-irmãs se separam. Cada gameta recebe <strong>metade do número de cromossomos</strong> da célula-mãe.</p>
+                <div class="h hp"><b>Por que os gametas têm apenas 1 alelo?</b>Porque são haplóides (n). Na fecundação, dois gametas (n + n) formam o zigoto diplóide (2n), restaurando os pares de alelos. É assim que cada progenitor contribui igualmente com metade do material genético do filho.</div>
+            </div>
+        </div>
+
+        <div class="sec" id="dominancia">
+            <div class="sh"><div class="si si-g">⚖️</div><div class="st">Tipos de Dominância <span>Como os alelos se expressam</span></div></div>
+
+            <div class="card">
+                <div class="ct">Dominância Completa, Incompleta e Codominância</div>
+                <table class="t">
+                    <tr><th>Tipo</th><th>Fenótipo do heterozigoto (Aa)</th><th>Proporção F2 (Aa × Aa)</th><th>Exemplo clássico</th></tr>
+                    <tr><td><b>Dominância completa</b></td><td>Idêntico ao homozigoto dominante (AA)</td><td>3 dominante : 1 recessivo (2 fenótipos)</td><td>Ervilhas de Mendel — amarelo domina verde</td></tr>
+                    <tr><td><b>Dominância incompleta</b></td><td>Fenótipo intermediário (3ª cor)</td><td>1 AA : 2 Aa : 1 aa (3 fenótipos)</td><td>Boca-de-leão: VM × VB → rosa; Gado: vermelho × branco → ruão</td></tr>
+                    <tr><td><b>Codominância</b></td><td>Ambos os alelos se expressam simultaneamente (dois fenótipos no mesmo indivíduo)</td><td>3 fenótipos distintos</td><td>Sistema ABO: IᴬIᴮ → tipo AB (tem antígeno A E antígeno B)</td></tr>
+                </table>
+                <div class="h hc"><b>⚠️ Incompleta vs. Codominância</b>Na <strong>dominância incompleta</strong>, o heterozigoto tem fenótipo NOVO, intermediário (ex: rosa, que não existe nos homozigotos). Na <strong>codominância</strong>, o heterozigoto expressa os DOIS fenótipos parentais ao mesmo tempo (ex: tipo AB tem antígeno A e B — não um antígeno "AB").</div>
+            </div>
+        </div>
+
+        <div class="sec" id="letais">
+            <div class="sh"><div class="si si-g">☠️</div><div class="st">Genes Letais <span>Quando a homozigose é fatal</span></div></div>
+
+            <div class="card">
+                <div class="ct">O que são genes letais</div>
+                <p>Gene cuja expressão em <strong>homozigose</strong> provoca a <strong>morte do embrião</strong> antes ou logo após o nascimento. Isso reduz a prole e altera as proporções esperadas de Mendel.</p>
+                <div class="h hr">
+                    <b>Exemplo clássico — camundongo amarelo (gene A letal)</b>
+                    <strong>AA</strong> = letal (embrião morre). <strong>Aa</strong> = pelo amarelo (vive). <strong>aa</strong> = pelo preto (vive).<br><br>
+                    Cruzamento Aa × Aa:<br>
+                    Esperado: 1 AA : 2 Aa : 1 aa<br>
+                    Após letalidade de AA: <strong>2 Aa (amarelo) : 1 aa (preto) → razão 2:1</strong><br><br>
+                    Pista em prova: proporção <strong>2:1 na prole</strong> é a assinatura de gene letal dominante em heterozigoto × heterozigoto.
+                </div>
+                <div class="punnett-wrap">
+                    <div class="punnett">
+                        <div class="pn-cell pn-h"></div>
+                        <div class="pn-cell pn-h">A</div>
+                        <div class="pn-cell pn-h">a</div>
+                        <div class="pn-cell pn-h">A</div>
+                        <div class="pn-cell pn-b" style="color:var(--c5)">AA ☠️</div>
+                        <div class="pn-cell pn-b" style="color:var(--c4)">Aa 🟡</div>
+                        <div class="pn-cell pn-h">a</div>
+                        <div class="pn-cell pn-b" style="color:var(--c4)">Aa 🟡</div>
+                        <div class="pn-cell pn-b" style="color:var(--c3)">aa ⚫</div>
+                    </div>
+                </div>
+                <div class="h hy"><b>Genes letais recessivos</b>Existem também genes letais recessivos, onde <strong>aa é letal</strong>. Nesse caso, o cruzamento Aa × Aa produz 1AA : 2Aa vivos, todos com fenótipo dominante → <strong>razão 1:2 (mas todos iguais fenotipicamente)</strong>. Mais difícil de detectar.</div>
+            </div>
+        </div>
+
+        <div class="sec" id="abo">
+            <div class="sh"><div class="si si-g">🩸</div><div class="st">Sistema ABO <span>Polialelia e codominância</span></div></div>
+
+            <div class="card">
+                <div class="ct">Polialelia — múltiplos alelos na população</div>
+                <p><strong>Polialelia</strong> = um gene com mais de 2 alelos possíveis na população (cada indivíduo ainda tem apenas 2). O gene <strong>I</strong> controla os antígenos da superfície das hemácias com 3 alelos:</p>
+                <ul class="l">
+                    <li><strong>Iᴬ</strong> → produz antígeno A na hemácia (dominante sobre i)</li>
+                    <li><strong>Iᴮ</strong> → produz antígeno B na hemácia (dominante sobre i)</li>
+                    <li><strong>i</strong> → não produz antígeno (recessivo) — alelo duplo recessivo (ii = tipo O)</li>
+                    <li>Iᴬ e Iᴮ são <strong>codominantes</strong> entre si → IᴬIᴮ = tipo AB</li>
+                </ul>
+                <table class="t" style="margin-top:10px">
+                    <tr><th>Fenótipo (Tipo)</th><th>Genótipos possíveis</th><th>Antígeno (hemácia)</th><th>Anticorpo (plasma)</th></tr>
+                    <tr><td><b>Tipo A</b></td><td>IᴬIᴬ ou Iᴬi</td><td>Antígeno A</td><td>Anti-B</td></tr>
+                    <tr><td><b>Tipo B</b></td><td>IᴮIᴮ ou Iᴮi</td><td>Antígeno B</td><td>Anti-A</td></tr>
+                    <tr><td><b>Tipo AB</b></td><td>IᴬIᴮ (único genótipo)</td><td>Antígeno A e B</td><td>Nenhum → <strong>receptor universal</strong></td></tr>
+                    <tr><td><b>Tipo O</b></td><td>ii (único genótipo)</td><td>Nenhum</td><td>Anti-A e Anti-B → <strong>doador universal</strong></td></tr>
+                </table>
+                <div class="h hc"><b>Aglutinação — reação de incompatibilidade transfusional</b><strong>Aglutinogênio</strong> = antígeno na superfície da hemácia.<br><strong>Aglutinina</strong> = anticorpo correspondente no plasma.<br>Regra: o plasma <strong>nunca possui</strong> anticorpo contra o antígeno das próprias hemácias.<br>Quando antígeno da hemácia encontra anticorpo correspondente (transfusão incompatível) → <strong>aglutinação → hemólise → choque → morte</strong>.</div>
+                <div class="h hy"><b>Por que o tipo O é doador universal e AB é receptor universal?</b>Tipo O não tem antígenos (nada para ser atacado pelos anticorpos do receptor). Tipo AB não tem anticorpos no plasma (não ataca os antígenos do doador). Em transfusões reais, outros fatores (como Rh) também são considerados — "universal" é uma simplificação didática.</div>
+            </div>
+
+            <div class="card">
+                <div class="ct">Resolvendo cruzamentos ABO</div>
+                <p>Para cruzamentos ABO, separe os gametas de cada genótipo e monte o quadro de Punnett.</p>
+                <p><strong>Exemplo:</strong> Pai tipo A (Iᴬi) × Mãe tipo B (Iᴮi)</p>
+                <div class="punnett-wrap">
+                    <div class="punnett4">
+                        <div class="pn-cell pn-h"></div>
+                        <div class="pn-cell pn-h">Iᴬ</div>
+                        <div class="pn-cell pn-h">i</div>
+                        <div class="pn-cell pn-h">Iᴬ</div>
+                        <div class="pn-cell pn-h">i</div>
+                        <div class="pn-cell pn-h">Iᴮ</div>
+                        <div class="pn-cell pn-b" style="color:var(--c2)">IᴬIᴮ (AB)</div>
+                        <div class="pn-cell pn-b" style="color:var(--c2)">Iᴮi (B)</div>
+                        <div class="pn-cell pn-b" style="color:var(--c2)">IᴬIᴮ (AB)</div>
+                        <div class="pn-cell pn-b" style="color:var(--c2)">Iᴮi (B)</div>
+                        <div class="pn-cell pn-h">i</div>
+                        <div class="pn-cell pn-b" style="color:var(--c1)">Iᴬi (A)</div>
+                        <div class="pn-cell pn-b" style="color:var(--c3)">ii (O)</div>
+                        <div class="pn-cell pn-b" style="color:var(--c1)">Iᴬi (A)</div>
+                        <div class="pn-cell pn-b" style="color:var(--c3)">ii (O)</div>
+                    </div>
+                </div>
+                <p style="margin-top:8px">Resultado: 25% AB · 25% B · 25% A · 25% O — todos os 4 tipos são possíveis.</p>
+                <div class="h hp"><b>Dica rápida: quem não pode ser filho de quem?</b>Tipo O (ii) → precisa de <em>i</em> de cada genitor. Se um genitor é IᴬIᴬ ou IᴮIᴮ (homozigoto dominante), ele <strong>não pode</strong> gerar filho tipo O.<br>Tipo AB → precisa de Iᴬ de um e Iᴮ do outro. Genitor tipo O (ii) <strong>nunca</strong> gera filho tipo AB.</div>
+            </div>
+        </div>
+
+        <div class="sec" id="rh">
+            <div class="sh"><div class="si si-g">🔴</div><div class="st">Fator Rh <span>Eritroblastose fetal</span></div></div>
+
+            <div class="card">
+                <div class="ct">Genética do Sistema Rh</div>
+                <p>Controlado por um gene com 2 alelos: <strong>D (dominante)</strong> → antígeno Rh na hemácia e <strong>d (recessivo)</strong> → sem antígeno.</p>
+                <table class="t">
+                    <tr><th>Fenótipo</th><th>Genótipos</th><th>Antígeno D na hemácia?</th></tr>
+                    <tr><td><b>Rh⁺ (positivo)</b></td><td>DD ou Dd</td><td>Sim</td></tr>
+                    <tr><td><b>Rh⁻ (negativo)</b></td><td>dd (único)</td><td>Não</td></tr>
+                </table>
+                <p style="margin-top:8px">Pessoas Rh⁻ <strong>não produzem naturalmente</strong> anticorpos Anti-D — só os produzem após contato com sangue Rh⁺ (sensibilização).</p>
+            </div>
+
+            <div class="card">
+                <div class="ct r">Eritroblastose Fetal — passo a passo</div>
+                <div class="h hr">
+                    <b>🚨 Situação de risco: Mãe Rh⁻ + Pai Rh⁺</b>
+                    <strong>1ª gestação:</strong><br>
+                    → Bebê pode ser Rh⁺. Durante a gravidez, a placenta normalmente impede a passagem de hemácias.<br>
+                    → No <strong>parto</strong>, hemácias Rh⁺ do feto entram na circulação materna (rompimento de vasos placentários).<br>
+                    → Mãe produz anticorpos <strong>IgG Anti-D</strong> (resposta imune primária / sensibilização). O 1º filho raramente é afetado pois os anticorpos surgem após o parto.<br><br>
+                    <strong>2ª gestação (bebê Rh⁺):</strong><br>
+                    → Os anticorpos IgG Anti-D de memória <strong>atravessam a placenta</strong> (IgG atravessa; IgM não atravessa).<br>
+                    → Anticorpos destroem hemácias do feto Rh⁺ → anemia grave, hidropsia, icterícia intensa, insuficiência cardíaca, morte fetal.<br><br>
+                    <strong>Prevenção:</strong> administração de <strong>imunoglobulina Anti-D (RhoGAM)</strong> à mãe até 72h após o parto ou aborto → neutraliza as hemácias fetais antes que o sistema imune materno as reconheça → não há sensibilização → 2ª gestação segura.
+                </div>
+                <div class="h hg"><b>Por que o 1º filho raramente é afetado?</b>Porque os anticorpos IgG Anti-D só são produzidos em quantidade significativa <em>depois</em> que o bebê nasce (resposta primária lenta). Quando surgem, o bebê já está fora do útero. A 2ª gestação começa com a mãe já sensibilizada — a resposta secundária (memória imunológica) é rápida e intensa.</div>
+                <div class="h hc"><b>Atenção ao genótipo do pai</b>Se o pai for <strong>DD</strong>: todos os filhos serão Rh⁺ → risco em toda 2ª gestação.<br>Se o pai for <strong>Dd</strong>: 50% dos filhos serão Rh⁺ e 50% Rh⁻. Filhos Rh⁻ não causam eritroblastose fetal.</div>
+            </div>
+        </div>
+
+        <div class="sec" id="sexo">
+            <div class="sh"><div class="si si-g">🔗</div><div class="st">Herança Ligada ao Sexo <span>Cromossomos X e Y</span></div></div>
+
+            <div class="card">
+                <div class="ct">Determinação do sexo e hemizigose</div>
+                <p>Em humanos: <strong>♀ = XX</strong> e <strong>♂ = XY</strong>. O cromossomo Y é menor e tem poucos genes funcionais. Por isso, os <strong>machos são hemizigatos</strong> para os genes do X — expressam qualquer alelo que tiverem no único cromossomo X, seja dominante ou recessivo.</p>
+                <div class="h hp"><b>Hemizigose</b>O macho (XY) tem apenas 1 cópia dos genes ligados ao X. Não há alelo "par" no Y para mascarar o recessivo. Por isso, <strong>homens são mais afetados</strong> por doenças recessivas ligadas ao X do que mulheres (que precisam de duas cópias do alelo recessivo para ser afetadas).</div>
+            </div>
+
+            <div class="card">
+                <div class="ct">Herança Recessiva Ligada ao X</div>
+                <table class="t">
+                    <tr><th>Genótipo</th><th>Fenótipo</th></tr>
+                    <tr><td><b>XᴺXᴺ</b></td><td>Mulher normal não portadora</td></tr>
+                    <tr><td><b>XᴺXᵈ</b></td><td>Mulher portadora (não manifesta, mas transmite)</td></tr>
+                    <tr><td><b>XᵈXᵈ</b></td><td>Mulher afetada (precisa de 2 alelos recessivos)</td></tr>
+                    <tr><td><b>XᴺY</b></td><td>Homem normal</td></tr>
+                    <tr><td><b>XᵈY</b></td><td>Homem afetado (1 alelo basta — hemizigoto)</td></tr>
+                </table>
+                <p style="margin-top:8px"><strong>Exemplos:</strong> Daltonismo (visão dicromática), Hemofilia A (falta do fator VIII) e Hemofilia B (falta do fator IX).</p>
+                <div class="mn">
+                    <div class="mn-t">🧠 Macete — Transmissão do daltonismo</div>
+                    <div class="mn-main">Pai daltônico → filhas SEMPRE portadoras; filhos NUNCA daltônicos</div>
+                    <div class="mn-sub">O único X do pai vai para 100% das filhas (→ XᴺXᵈ, portadoras). Os filhos recebem o Y do pai, não o X. Por isso, os filhos do homem daltônico nunca herdam seu daltonismo diretamente. Já a mãe portadora transmite o Xᵈ a 50% dos filhos (que manifestam) e a 50% das filhas (que se tornam portadoras).</div>
+                </div>
+                <div class="h hc">
+                    <b>Cruzamentos frequentes em prova</b>
+                    <strong>Mãe portadora (XᴺXᵈ) × Pai normal (XᴺY):</strong><br>
+                    Filhas: ½ XᴺXᴺ (normal) + ½ XᴺXᵈ (portadora)<br>
+                    Filhos: ½ XᴺY (normal) + ½ XᵈY (afetado)<br><br>
+                    <strong>Pai daltônico (XᵈY) × Mãe normal não portadora (XᴺXᴺ):</strong><br>
+                    Filhas: 100% XᴺXᵈ (portadoras, nenhuma daltônica)<br>
+                    Filhos: 100% XᴺY (normais — nenhum daltônico)
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="ct">Herança Dominante Ligada ao X</div>
+                <p>Bem mais rara. O alelo dominante no X já se manifesta no heterozigoto. <strong>Todas as filhas de um pai afetado serão afetadas</strong> (recebem o X doente). Filhos de pai afetado são todos normais (recebem o Y). <strong>Exemplo:</strong> raquitismo hipofosfatêmico (vitamina D-resistente).</p>
+                <div class="h hp"><b>Herança holândrica (Y-linked)</b>Genes exclusivos do cromossomo Y são transmitidos do pai para <strong>100% dos filhos homens</strong> e <strong>nenhuma filha</strong>. São raros. Exemplo: hipertricose auricular (pelos nas orelhas).</div>
+            </div>
+        </div>
+
+        <div class="sec" id="mendel">
+            <div class="sh"><div class="si si-g">📐</div><div class="st">Leis de Mendel <span>As bases matemáticas da hereditariedade</span></div></div>
+
+            <div class="card">
+                <div class="ct">1ª Lei — Segregação dos Fatores (Lei da Pureza dos Gametas)</div>
+                <p><em>"Cada indivíduo possui dois fatores para cada característica, que se separam na formação dos gametas — cada gameta recebe apenas 1 fator."</em></p>
+                <p><strong>Base citológica:</strong> separação dos cromossomos homólogos na meiose I.</p>
+                <div class="f">P: AA × aa → F1: todos Aa → F1×F1: 1 AA : 2 Aa : 1 aa (genótipos) → 3 dominante : 1 recessivo (fenótipos)</div>
+                <div class="punnett-wrap">
+                    <div class="punnett">
+                        <div class="pn-cell pn-h"></div>
+                        <div class="pn-cell pn-h">A</div>
+                        <div class="pn-cell pn-h">a</div>
+                        <div class="pn-cell pn-h">A</div>
+                        <div class="pn-cell pn-b" style="color:var(--c3)">AA</div>
+                        <div class="pn-cell pn-b" style="color:var(--c3)">Aa</div>
+                        <div class="pn-cell pn-h">a</div>
+                        <div class="pn-cell pn-b" style="color:var(--c3)">Aa</div>
+                        <div class="pn-cell pn-b" style="color:var(--c5)">aa</div>
+                    </div>
+                </div>
+                <div class="h hp"><b>Cruzamento-teste (testcross)</b>Indivíduo de fenótipo dominante (A?) × homozigoto recessivo (aa).<br>→ Prole <strong>1 dominante : 1 recessivo</strong> → A? é <strong>Aa</strong> (heterozigoto)<br>→ Prole <strong>toda dominante</strong> → A? é <strong>AA</strong> (homozigoto dominante)<br><br>O testcross é o método para descobrir o genótipo de um indivíduo de fenótipo dominante.</div>
+                <div class="h hc">
+                    <b>Proporções da F2 (Aa × Aa)</b>
+                    Genótipica: 1 AA : 2 Aa : 1 aa<br>
+                    Fenotípica (dominância completa): 3 dominante : 1 recessivo<br>
+                    Fenotípica (dominância incompleta): 1 : 2 : 1 (três fenótipos)<br>
+                    Com gene letal dominante (AA morre): 2 : 1
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="ct">2ª Lei — Segregação Independente (Lei da Independência)</div>
+                <p><em>"Fatores para características diferentes segregam-se independentemente durante a formação dos gametas."</em></p>
+                <p><strong>Condição obrigatória:</strong> genes em <strong>cromossomos diferentes</strong> (ou muito distantes no mesmo cromossomo).<br><strong>Base citológica:</strong> orientação aleatória dos bivalentes na placa metafásica da meiose I.</p>
+                <div class="f">AaBb × AaBb → F2: 9 A_B_ : 3 A_bb : 3 aaB_ : 1 aabb (razão 9:3:3:1)</div>
+                <div class="h hc">
+                    <b>Regra dos gametas — fundamental!</b>n pares de genes em heterozigose → <strong>2ⁿ</strong> tipos de gametas (todos com igual probabilidade 1/2ⁿ).<br><br>
+                    AaBb → n=2 → 4 tipos: AB, Ab, aB, ab (cada um com prob. 1/4)<br>
+                    AaBbCc → n=3 → 8 tipos de gametas (cada um 1/8)<br>
+                    AaBbCcDd → n=4 → 16 tipos de gametas
+                </div>
+                <div class="h hp"><b>Linkage (ligação gênica) — exceção à 2ª Lei</b>Genes muito <strong>próximos no mesmo cromossomo</strong> tendem a ser herdados juntos (não se segregam independentemente). A proporção obtida é diferente de 9:3:3:1. A separação só ocorre se houver <strong>crossing-over</strong> (recombinação homóloga) entre eles. Quanto maior a distância entre genes no mesmo cromossomo, maior a frequência de recombinação.</div>
+            </div>
+
+            <div class="card">
+                <div class="ct">Probabilidade — Regras Essenciais</div>
+                <div class="g2">
+                    <div class="h hc"><b>Regra do E (multiplicação)</b>Eventos independentes simultâneos → <strong>multiplica</strong>.<br>P(A e B) = P(A) × P(B)<br><br>Ex: P(filho AA e Rh⁺) se forem genes independentes = P(AA) × P(Rh⁺)</div>
+                    <div class="h hp"><b>Regra do OU (adição)</b>Eventos mutuamente exclusivos → <strong>soma</strong>.<br>P(A ou B) = P(A) + P(B)<br><br>Ex: P(AA ou aa) de Aa×Aa = ¼ + ¼ = ½</div>
+                </div>
+                <div class="h hg">
+                    <b>Estratégia para cruzamentos diíbridos</b>Resolva cada gene <strong>separadamente</strong> e depois combine com a regra do E.<br><br>
+                    Exemplo — AaBb × Aabb:<br>
+                    Gene A: Aa × Aa → 3/4 A_ e 1/4 aa<br>
+                    Gene B: Bb × bb → 1/2 Bb e 1/2 bb<br>
+                    Combinando:<br>
+                    3/4 × 1/2 = 3/8 A_Bb · 3/4 × 1/2 = 3/8 A_bb · 1/4 × 1/2 = 1/8 aaBb · 1/4 × 1/2 = 1/8 aabb<br>
+                    → Razão fenotípica: <strong>3 : 3 : 1 : 1</strong>
+                </div>
+                <table class="t" style="margin-top:10px">
+                    <tr><th>Cruzamento</th><th>Proporção genotípica</th><th>Proporção fenotípica</th></tr>
+                    <tr><td>Aa × Aa</td><td>1:2:1</td><td>3:1 (dom. completa) / 1:2:1 (dom. incompleta)</td></tr>
+                    <tr><td>Aa × aa (testcross)</td><td>1:1</td><td>1:1</td></tr>
+                    <tr><td>AA × aa</td><td>todos Aa</td><td>todos dominantes</td></tr>
+                    <tr><td>AaBb × AaBb</td><td>9 combinações</td><td>9:3:3:1</td></tr>
+                    <tr><td>AaBb × aabb</td><td>1:1:1:1</td><td>1:1:1:1</td></tr>
+                    <tr><td>AaBb × Aabb</td><td>várias</td><td>3:3:1:1</td></tr>
+                </table>
+            </div>
+        </div>
+
+        <div class="sec" id="qs">
+            <div class="sh"><div class="si si-g">📝</div><div class="st">Questões Comentadas <span>Modelo vestibular / ENEM</span></div></div>
+
+            <div class="qblock">
+                <span class="qtag qtag-g">Sistema ABO — Polialelia</span>
+                <div class="qe">Um casal com genótipos Iᴬi (tipo A) e Iᴮi (tipo B) espera um filho. Quais os possíveis tipos sanguíneos da criança e as probabilidades?</div>
+                <ul class="qopts" id="q1o">
+                    <li onclick="selQ('q1',this,false)">A) Apenas A e B, 50% cada</li>
+                    <li onclick="selQ('q1',this,false)">B) A, B e AB, 33% cada</li>
+                    <li onclick="selQ('q1',this,true)">C) A, B, AB e O, 25% cada</li>
+                    <li onclick="selQ('q1',this,false)">D) Apenas AB (100%)</li>
+                </ul>
+                <button class="qbtn" id="q1b" onclick="cfQ('q1')" disabled>Confirmar</button>
+                <div class="qexp" id="q1x">✅ <strong>C.</strong> Iᴬi × Iᴮi → gametas do pai: Iᴬ e i; da mãe: Iᴮ e i. Quadro de Punnett: IᴬIᴮ (AB, 25%), Iᴬi (A, 25%), Iᴮi (B, 25%), ii (O, 25%). Como ambos são heterozigotos, os 4 tipos são possíveis com igual probabilidade.</div>
+            </div>
+
+            <div class="qblock">
+                <span class="qtag qtag-g">Eritroblastose Fetal — Rh</span>
+                <div class="qe">Mãe Rh⁻ e pai Rh⁺ (Dd). O primeiro filho foi Rh⁺. Por que o SEGUNDO filho Rh⁺ corre maior risco que o primeiro?</div>
+                <ul class="qopts" id="q2o">
+                    <li onclick="selQ('q2',this,false)">A) O pai transmite mais antígeno D no segundo filho</li>
+                    <li onclick="selQ('q2',this,true)">B) A mãe foi sensibilizada no 1º parto e já possui anticorpos Anti-D que atravessam a placenta no 2º</li>
+                    <li onclick="selQ('q2',this,false)">C) A placenta do 2º filho é mais permeável por natureza</li>
+                    <li onclick="selQ('q2',this,false)">D) O 2º filho produz mais antígeno D que o 1º</li>
+                </ul>
+                <button class="qbtn" id="q2b" onclick="cfQ('q2')" disabled>Confirmar</button>
+                <div class="qexp" id="q2x">✅ <strong>B.</strong> Na 1ª gestação, no parto, hemácias Rh⁺ do feto entram na circulação materna → mãe Rh⁻ produz IgG Anti-D (resposta primária). Na 2ª gestação, os anticorpos IgG Anti-D (memória imunológica) atravessam a placenta e destroem as hemácias do feto Rh⁺ → eritroblastose fetal.</div>
+            </div>
+
+            <div class="qblock">
+                <span class="qtag qtag-g">Genes Letais</span>
+                <div class="qe">Em uma espécie, o gene A em homozigose é letal. Dois indivíduos Aa são cruzados. Qual a proporção fenotípica na prole VIÁVEL?</div>
+                <ul class="qopts" id="q3o">
+                    <li onclick="selQ('q3',this,false)">A) 3 dominante : 1 recessivo</li>
+                    <li onclick="selQ('q3',this,true)">B) 2 dominante : 1 recessivo</li>
+                    <li onclick="selQ('q3',this,false)">C) 1 dominante : 1 recessivo</li>
+                    <li onclick="selQ('q3',this,false)">D) Todos dominantes</li>
+                </ul>
+                <button class="qbtn" id="q3b" onclick="cfQ('q3')" disabled>Confirmar</button>
+                <div class="qexp" id="q3x">✅ <strong>B.</strong> Aa × Aa → 1 AA (letal, morre) : 2 Aa (dominante, vive) : 1 aa (recessivo, vive). Excluindo AA, sobram 2 Aa : 1 aa = <strong>2 dominante : 1 recessivo</strong>. Razão 2:1 é a "assinatura" de gene letal dominante.</div>
+            </div>
+
+            <div class="qblock">
+                <span class="qtag qtag-g">2ª Lei de Mendel — Diíbrido</span>
+                <div class="qe">No cruzamento AaBb × Aabb (genes em cromossomos diferentes), qual a proporção fenotípica esperada na prole?</div>
+                <ul class="qopts" id="q4o">
+                    <li onclick="selQ('q4',this,false)">A) 9:3:3:1</li>
+                    <li onclick="selQ('q4',this,false)">B) 1:1:1:1</li>
+                    <li onclick="selQ('q4',this,true)">C) 3:3:1:1</li>
+                    <li onclick="selQ('q4',this,false)">D) 3:1</li>
+                </ul>
+                <button class="qbtn" id="q4b" onclick="cfQ('q4')" disabled>Confirmar</button>
+                <div class="qexp" id="q4x">✅ <strong>C.</strong> Separar por gene: Aa×Aa → 3 A_ : 1 aa. Bb×bb → 1 B_ : 1 bb. Combinar: 3A × 1B = 3 A_B_ ; 3A × 1b = 3 A_bb ; 1a × 1B = 1 aaB_ ; 1a × 1b = 1 aabb → razão <strong>3:3:1:1</strong>.</div>
+            </div>
+
+            <div class="qblock">
+                <span class="qtag qtag-g">Herança Ligada ao X — Daltonismo</span>
+                <div class="qe">Um homem daltônico (XᵈY) se casa com uma mulher normal não portadora (XᴺXᴺ). Qual será o fenótipo das filhas e dos filhos?</div>
+                <ul class="qopts" id="q5o">
+                    <li onclick="selQ('q5',this,false)">A) Filhas: 50% daltônicas; Filhos: 50% daltônicos</li>
+                    <li onclick="selQ('q5',this,false)">B) Filhas: todas daltônicas; Filhos: todos normais</li>
+                    <li onclick="selQ('q5',this,true)">C) Filhas: todas portadoras (não daltônicas); Filhos: todos normais</li>
+                    <li onclick="selQ('q5',this,false)">D) Filhas: todas normais não portadoras; Filhos: todos daltônicos</li>
+                </ul>
+                <button class="qbtn" id="q5b" onclick="cfQ('q5')" disabled>Confirmar</button>
+                <div class="qexp" id="q5x">✅ <strong>C.</strong> Xᵈ do pai vai para 100% das filhas (→ XᴺXᵈ, portadoras — não manifestam pois têm o Xᴺ da mãe). Os filhos recebem o Y do pai e o Xᴺ da mãe → XᴺY, todos normais. O pai daltônico não transmite o daltonismo direto para nenhum filho (só para as netas via filhas portadoras).</div>
+            </div>
+
+            <div class="qblock">
+                <span class="qtag qtag-g">Sistema ABO — Impossibilidade de filiação</span>
+                <div class="qe">Numa família, o pai é tipo O e a mãe é tipo AB. Qual tipo sanguíneo é IMPOSSÍVEL nos filhos?</div>
+                <ul class="qopts" id="q6o">
+                    <li onclick="selQ('q6',this,false)">A) Tipo A</li>
+                    <li onclick="selQ('q6',this,false)">B) Tipo B</li>
+                    <li onclick="selQ('q6',this,true)">C) Tipo AB</li>
+                    <li onclick="selQ('q6',this,false)">D) Tipo O</li>
+                </ul>
+                <button class="qbtn" id="q6b" onclick="cfQ('q6')" disabled>Confirmar</button>
+                <div class="qexp" id="q6x">✅ <strong>C.</strong> Pai O = ii (gametas: apenas i). Mãe AB = IᴬIᴮ (gametas: Iᴬ ou Iᴮ). Filhos possíveis: Iᴬi (tipo A, 50%) e Iᴮi (tipo B, 50%). Para tipo O seria necessário ii, mas a mãe não produz gameta i. Para tipo AB seria necessário IᴬIᴮ, mas o pai só doa i. Logo, <strong>tipo AB é impossível</strong>. (Tipo O também é impossível — veja que a alternativa D seria igualmente correta! Questões assim exigem atenção ao enunciado.)<br><em>Obs: tanto O quanto AB são impossíveis. Se a alternativa D fosse "Tipo O" também seria correta. Questões de prova geralmente pedem apenas um.</em></div>
+            </div>
+
+            <div class="qblock">
+                <span class="qtag qtag-g">1ª Lei — Testcross</span>
+                <div class="qe">Um indivíduo de fenótipo dominante (A?) é cruzado com um indivíduo homozigoto recessivo (aa). A prole apresenta 50% de fenótipo dominante e 50% de recessivo. Qual o genótipo do primeiro indivíduo?</div>
+                <ul class="qopts" id="q7o">
+                    <li onclick="selQ('q7',this,false)">A) AA (homozigoto dominante)</li>
+                    <li onclick="selQ('q7',this,true)">B) Aa (heterozigoto)</li>
+                    <li onclick="selQ('q7',this,false)">C) Não é possível determinar</li>
+                    <li onclick="selQ('q7',this,false)">D) aa (homozigoto recessivo)</li>
+                </ul>
+                <button class="qbtn" id="q7b" onclick="cfQ('q7')" disabled>Confirmar</button>
+                <div class="qexp" id="q7x">✅ <strong>B.</strong> No testcross (cruzamento-teste), a proporção 1:1 na prole indica que o indivíduo testado é <strong>heterozigoto (Aa)</strong>. Aa × aa → 1 Aa : 1 aa. Se fosse AA × aa → todos Aa (100% dominantes). O testcross é exatamente esse cruzamento — serve para revelar o genótipo de indivíduos de fenótipo dominante.</div>
+            </div>
+        </div>
+
+        <div class="sec" id="quiz">
+            <div class="sh"><div class="si si-g">🎯</div><div class="st">Quiz Final <span>18 questões — genética completa</span></div></div>
+            <div id="qz">
+                <div class="qpbar"><div class="qpfill" id="qfill" style="width:0%"></div></div>
+                <div id="qzc"></div>
+            </div>
+        </div>
+
+    </main>
+    <footer>Bio 3° EM · Genética Mendeliana e Molecular · Bons estudos! 🧬✨</footer>
+    <button class="up" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+    <script>
+        function go(id){
+        document.getElementById(id).scrollIntoView({behavior:'smooth'});
+        document.querySelectorAll('.nb').forEach(b=>b.classList.remove('on'));
+        event.target.classList.add('on');
+        }
+
+        function selQ(id,el,ok){
+        const opts=document.querySelectorAll('#'+id+'o li');
+        opts.forEach(o=>{o.onclick=null;o.style.cursor='default'});
+        el._ok=ok;el._sel=true;
+        el.style.borderColor='var(--c2)';el.style.color='var(--t)';
+        const btn=document.getElementById(id+'b');
+        btn.disabled=false;btn._el=el;
+        }
+        function cfQ(id){
+        const btn=document.getElementById(id+'b');
+        const el=btn._el;
+        document.querySelectorAll('#'+id+'o li').forEach(o=>{
+        o.onclick=null;
+        if(o._ok)o.classList.add('ok');
+        });
+        if(!el._ok)el.classList.add('no');
+        btn.disabled=true;
+        document.getElementById(id+'x').classList.add('on');
+        }
+
+        const QD=[
+        {q:"Na 1ª Lei de Mendel, o que ocorre com os alelos durante a formação dos gametas?",o:["Os dois alelos vão para o mesmo gameta","Cada gameta recebe apenas 1 alelo de cada par","Os alelos se fundem formando um novo alelo","Alelos dominantes são priorizados"],a:1,e:"Lei da Segregação: os dois alelos de um gene se separam na meiose I e cada gameta recebe apenas 1. Na fecundação, os dois gametas restauram o par de alelos no zigoto."},
+        {q:"Casal Iᴬi × ii. Qual a probabilidade de um filho ser do tipo A?",o:["0%","25%","50%","100%"],a:2,e:"Iᴬi × ii → gametas: pai doa Iᴬ ou i; mãe doa apenas i. Filhos: Iᴬi (tipo A, 50%) e ii (tipo O, 50%). P(tipo A) = 50%."},
+        {q:"Na eritroblastose fetal, o segundo filho Rh⁺ é mais afetado porque:",o:["O pai transmite mais Rh⁺","A mãe já possui anticorpos Anti-D de memória imunológica que atravessam a placenta","O bebê produz mais antígeno D","A placenta é mais fina"],a:1,e:"Na 1ª gestação ocorre sensibilização materna (produção de IgG Anti-D após o parto). Na 2ª gestação, os anticorpos IgG Anti-D de memória atravessam a placenta e destroem hemácias Rh⁺ do feto → eritroblastose fetal."},
+        {q:"Cruzamento Aa × Aa com gene A letal em homozigose. Proporção fenotípica da prole viável:",o:["3:1","2:1","1:1","4:0"],a:1,e:"Aa×Aa → 1AA (letal, morre) : 2Aa (dominante, vive) : 1aa (recessivo, vive). Viáveis: 2Aa:1aa = 2:1. Razão 2:1 é a assinatura de gene letal dominante."},
+        {q:"Um homem daltônico (XᵈY) casa com mulher normal não portadora (XᴺXᴺ). As filhas serão:",o:["Todas daltônicas","50% daltônicas, 50% normais","Todas portadoras (XᴺXᵈ)","Todas normais não portadoras"],a:2,e:"Xᵈ do pai vai para 100% das filhas → todas XᴺXᵈ (portadoras). Nenhuma filha será daltônica (precisariam XᵈXᵈ). Os filhos recebem o Y do pai → todos normais (XᴺY)."},
+        {q:"O cruzamento AaBb × AaBb produz qual proporção fenotípica clássica?",o:["1:1:1:1","3:1","9:3:3:1","1:2:1"],a:2,e:"9:3:3:1 é a proporção clássica da F2 diíbrida, resultado de (3:1) × (3:1), quando os genes estão em cromossomos diferentes (2ª Lei de Mendel)."},
+        {q:"Pai tipo O e mãe tipo AB. Qual tipo é IMPOSSÍVEL nos filhos?",o:["Tipo A","Tipo B","Tipo AB","Tipo A e AB"],a:2,e:"Pai O = ii (só gameta i). Mãe AB = IᴬIᴮ (gameta Iᴬ ou Iᴮ). Filhos: Iᴬi (A) ou Iᴮi (B). Para AB seria necessário IᴬIᴮ, mas o pai não doa Iᴬ nem Iᴮ. Logo, tipo AB é impossível. Tipo O também é impossível (ii exigiria gameta i da mãe AB)."},
+        {q:"O que é dominância incompleta?",o:["O alelo dominante domina completamente o recessivo","O heterozigoto apresenta fenótipo intermediário (terceira opção fenotípica)","Ambos os alelos se expressam simultaneamente no heterozigoto","O alelo recessivo nunca se expressa"],a:1,e:"Na dominância incompleta, nenhum alelo domina completamente o outro. O heterozigoto (Aa) tem fenótipo intermediário, diferente dos dois homozigotos. Ex: boca-de-leão vermelho (AA) × branco (aa) → rosa (Aa). A proporção F2 é 1:2:1 (três fenótipos)."},
+        {q:"Qual tipo de RNA traz o aminoácido ao ribossomo durante a tradução?",o:["mRNA (mensageiro)","rRNA (ribossômico)","tRNA (transportador)","snRNA"],a:2,e:"tRNA: possui anticódon complementar ao códon do mRNA e carrega o aminoácido específico. O rRNA é componente estrutural do ribossomo; o mRNA traz a sequência de códons do núcleo."},
+        {q:"A 2ª Lei de Mendel NÃO se aplica quando os genes estão:",o:["Em cromossomos autossômicos diferentes","Muito distantes no mesmo cromossomo","No mesmo cromossomo e muito próximos (linkage)","Em cromossomos sexuais diferentes"],a:2,e:"Genes muito próximos no mesmo cromossomo (ligação gênica / linkage) são herdados juntos — não se segregam independentemente. A separação só ocorre via crossing-over, que é mais raro quando os genes estão próximos."},
+        {q:"Quantos tipos de gametas produz um indivíduo AaBbCc (genes em cromossomos diferentes)?",o:["4","6","8","16"],a:2,e:"n = 3 pares em heterozigose → 2³ = 8 tipos de gametas (ABC, ABc, AbC, Abc, aBC, aBc, abC, abc), cada um com probabilidade 1/8."},
+        {q:"Mãe portadora de hemofilia (XᴴXʰ) × Pai normal (XᴴY). Qual a chance de um filho homem ter hemofilia?",o:["0%","25%","50%","100%"],a:2,e:"Mãe portadora produz gametas Xᴴ e Xʰ em proporções iguais. Os filhos homens recebem o Y do pai + um X da mãe: 50% XᴴY (normal) e 50% XʰY (hemofílico). P = 50%."},
+        {q:"Na codominância, o heterozigoto IᴬIᴮ (tipo AB) expressa:",o:["Apenas antígeno A (Iᴬ domina)","Apenas antígeno B (Iᴮ domina)","Um antígeno intermediário AB","Antígenos A e B simultaneamente"],a:3,e:"Codominância: ambos os alelos se expressam plenamente no heterozigoto. O tipo AB tem antígeno A E antígeno B em suas hemácias — não um antígeno intermediário. Por isso não possui anticorpos anti-A nem anti-B no plasma (receptor universal)."},
+        {q:"No testcross (cruzamento-teste), um indivíduo A? × aa produz prole com 50% dominante e 50% recessivo. O genótipo de A? é:",o:["AA","Aa","O teste não permite determinar","Aaa"],a:1,e:"Aa × aa → 1/2 Aa (dominante) : 1/2 aa (recessivo) = proporção 1:1. Se fosse AA × aa → 100% Aa (todos dominantes). A proporção 1:1 no testcross indica heterozigose (Aa)."},
+        {q:"A prevenção da eritroblastose fetal é feita com:",o:["Transfusão de sangue Rh⁻ para o bebê","Administração de imunoglobulina Anti-D (RhoGAM) à mãe após o parto","Remoção dos anticorpos do plasma fetal","Transplante de medula no bebê"],a:1,e:"RhoGAM (imunoglobulina Anti-D) é administrada à mãe Rh⁻ em até 72h após o parto. Neutraliza as hemácias Rh⁺ fetais que entraram na circulação materna antes que o sistema imune as reconheça — prevenindo a sensibilização e protegendo as gestações futuras."},
+        {q:"Um indivíduo com genótipo AaBbCcDd (genes em cromossomos diferentes) produz quantos tipos de gametas?",o:["8","16","32","4"],a:1,e:"n = 4 pares em heterozigose → 2⁴ = 16 tipos de gametas. Fórmula: 2ⁿ, onde n = número de pares de genes em heterozigose."},
+        {q:"Em ervilhas, o amarelo (A) é dominante sobre verde (a) e o liso (B) é dominante sobre rugoso (b). O cruzamento AaBb × aabb produz qual proporção fenotípica?",o:["9:3:3:1","3:1","1:1:1:1","3:3:1:1"],a:2,e:"Resolva separado: Aa×aa → 1/2 Aa (amarelo) : 1/2 aa (verde). Bb×bb → 1/2 Bb (liso) : 1/2 bb (rugoso). Combine: 1/4 amarelo-liso : 1/4 amarelo-rugoso : 1/4 verde-liso : 1/4 verde-rugoso → razão 1:1:1:1."},
+        {q:"Uma mulher daltônica (XᵈXᵈ) casa com um homem normal (XᴺY). Qual o resultado esperado para os filhos?",o:["50% filhas daltônicas, 50% filhos normais","Todos os filhos serão normais","Todas as filhas serão portadoras e todos os filhos serão daltônicos","50% dos filhos de cada sexo serão daltônicos"],a:2,e:"Mãe XᵈXᵈ (só gameta Xᵈ) × Pai XᴺY. Filhas: XᵈXᴺ → 100% portadoras (não daltônicas). Filhos: XᵈY → 100% daltônicos. Todas as filhas herdam o Xᵈ da mãe mas também o Xᴺ do pai (portadoras). Todos os filhos herdam o Xᵈ da mãe e o Y do pai (afetados)."},
+        ];
+
+        let cur=0,scr=0,ans=false;
+        function renderQ(){
+        if(cur>=QD.length){showRes();return;}
+        const q=QD[cur];
+        document.getElementById('qfill').style.width=(cur/QD.length*100)+'%';
+        ans=false;
+        document.getElementById('qzc').innerHTML=
+        '<div class="qnum">Questão '+(cur+1)+' de '+QD.length+'</div>'+
+        '<div class="qq">'+q.q+'</div>'+
+        q.o.map((o,i)=>'<button class="qopt" id="zo'+i+'" onclick="ansQ('+i+')">'+String.fromCharCode(65+i)+') '+o+'</button>').join('')+
+        '<div class="qfb" id="zfb"></div>'+
+        '<button class="qnxt" id="znxt" onclick="nxtQ()">Próxima →</button>';
+        }
+        function ansQ(idx){
+        if(ans)return;ans=true;
+        const q=QD[cur];
+        for(let i=0;i<q.o.length;i++){
+        const b=document.getElementById('zo'+i);
+        b.disabled=true;
+        if(i===q.a)b.classList.add('ok');
+        }
+        const ch=document.getElementById('zo'+idx);
+        const fb=document.getElementById('zfb');
+        if(idx===q.a){scr++;fb.className='qfb on ok';fb.innerHTML='✅ <strong>Correto!</strong> '+q.e;}
+        else{ch.classList.add('no');fb.className='qfb on no';fb.innerHTML='❌ <strong>Incorreto.</strong> '+q.e;}
+        document.getElementById('znxt').classList.add('on');
+        }
+        function nxtQ(){cur++;renderQ();}
+        function showRes(){
+        document.getElementById('qfill').style.width='100%';
+        const p=Math.round(scr/QD.length*100);
+        const msg=p>=85?'🏆 Excelente! Você arrasar na prova!':p>=65?'📚 Bom! Revise os pontos errados e refaça.':'💪 Revise o conteúdo com calma e tente novamente!';
+        const cor=p>=85?'var(--c3)':p>=65?'var(--c4)':'var(--c5)';
+        document.getElementById('qzc').innerHTML=
+        '<div class="qres">'+
+        '<div class="sc" style="color:'+cor+'">'+p+'%</div>'+
+        '<p>'+scr+' de '+QD.length+' questões corretas</p>'+
+        '<p style="margin-top:8px;font-size:15px">'+msg+'</p>'+
+        '<button class="qrestart" onclick="restart()">🔄 Refazer Quiz</button>'+
+        '</div>';
+        }
+        function restart(){cur=0;scr=0;renderQ();}
+        renderQ();
+
+        const IDS=['gen','dominancia','letais','abo','rh','sexo','mendel','qs','quiz'];
+        const NBS=document.querySelectorAll('.nb');
+        window.addEventListener('scroll',function(){
+        let act='';
+        IDS.forEach(function(id){
+        const el=document.getElementById(id);
+        if(el&&el.getBoundingClientRect().top<=70)act=id;
+        });
+        NBS.forEach(function(b,i){b.classList.toggle('on',IDS[i]===act);});
+        },{passive:true});
+    </script>
+</body>
+</html>
